@@ -39,6 +39,7 @@ export function heroReveal(el: HTMLElement) {
   const heroContent = el.querySelectorAll(
     '[data-hero-sub], [data-hero-cta], .hero-orbit-wrap',
   )
+  const nameEdges = el.querySelectorAll<SVGTextElement>('.name-wordmark-edge')
   const nav = document.querySelector('nav')
   const nebulae = document.querySelectorAll('.nebula')
   const orbitDrawings = document.querySelectorAll('.orbit-drawing')
@@ -75,6 +76,12 @@ export function heroReveal(el: HTMLElement) {
     duration: 1.25,
     ease: 'power4.inOut',
   }, 3.32)
+    .to(nameEdges, {
+      fill: '#f4f1ff',
+      stroke: '#ffffff',
+      duration: 1.05,
+      ease: 'power2.out',
+    }, 3.42)
     .to(nebulae, {
       opacity: 0.5,
       duration: 1.8,

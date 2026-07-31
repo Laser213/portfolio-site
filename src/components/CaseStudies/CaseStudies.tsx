@@ -19,7 +19,7 @@ export default function CaseStudies() {
       <div className="mx-auto max-w-6xl px-5 md:px-10 lg:px-12">
         <div className="section-heading" data-animate>
           <div>
-            <h2 className="section-title">Built to move<br />the needle.</h2>
+            <h2 className="section-title">My Work</h2>
           </div>
           <p className="section-intro">
             Product strategy, systems thinking, and production code in one practice.

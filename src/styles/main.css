@@ -680,11 +680,14 @@ nav {
 }
 
 .card-metric-value {
-  color: var(--color-text);
+  color: var(--color-purple);
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3vw, 2.55rem);
   letter-spacing: -0.035em;
   line-height: 1;
+  text-shadow:
+    0 0 10px rgba(189, 167, 255, 0.3),
+    0 0 24px rgba(118, 97, 231, 0.18);
 }
 
 .card-metric-label {
@@ -715,8 +718,6 @@ nav {
 
 .about-title {
   max-width: 100%;
-  font-size: clamp(4rem, 8.2vw, 8rem);
-  line-height: 0.92;
 }
 
 .about-layout {
@@ -1104,6 +1105,11 @@ nav {
   .name-reveal-mask {
     animation: none;
     transform: scaleX(1);
+  }
+
+  .name-wordmark-edge {
+    fill: var(--color-text);
+    stroke: #fff;
   }
 
   .name-tip-mask,
