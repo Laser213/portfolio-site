@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, type FormEvent } from 'react'
 import { fadeUp } from '../../utils/animations'
-import styles from './Contact.module.css'
 
 export default function Contact() {
   const ref = useRef<HTMLElement>(null)
@@ -35,48 +34,52 @@ export default function Contact() {
     }
   }
 
+  const inputClasses = 'contact-input'
+
   return (
-    <section id="contact" ref={ref} className={`${styles.section} section`}>
-      <div className="container">
-        <div className={styles.layout}>
-          <div className={styles.left}>
-            <span className="label" data-animate>Contact</span>
-            <h2 className={styles.heading} data-animate>
-              Let's build<br />something great.
+    <section id="contact" ref={ref} className="section-shell contact-section">
+      <div className="mx-auto max-w-6xl px-5 md:px-10 lg:px-12">
+        <div className="contact-panel">
+          <div className="contact-copy">
+            <h2 className="contact-title" data-animate>
+              Have a hard problem<br />worth solving?
             </h2>
-            <p className={styles.text} data-animate>
+            <p data-animate>
               Have a project in mind? I'd love to hear about it. Drop me a message
               and I'll get back to you as soon as I can.
             </p>
             <a
               href="mailto:andrew.pochman@gmail.com"
-              className={styles.email}
+              className="contact-email"
               data-animate
             >
               andrew.pochman@gmail.com
             </a>
           </div>
-          <form className={styles.form} onSubmit={handleSubmit} data-animate>
+          <form className="contact-form" onSubmit={handleSubmit} data-animate>
             <input
               name="name"
               type="text"
-              placeholder="Name"
+              placeholder="Your name"
+              aria-label="Your name"
               required
-              className={styles.input}
+              className={inputClasses}
             />
             <input
               name="email"
               type="email"
-              placeholder="Email"
+              placeholder="Email address"
+              aria-label="Email address"
               required
-              className={styles.input}
+              className={inputClasses}
             />
             <textarea
               name="message"
-              placeholder="Message"
+              placeholder="Tell me about the project"
+              aria-label="Project details"
               required
               rows={5}
-              className={styles.textarea}
+              className={`${inputClasses} contact-textarea`}
             />
             {/* Honeypot */}
             <input
@@ -88,16 +91,16 @@ export default function Contact() {
             />
             <button
               type="submit"
-              className={styles.submit}
+              className="button-primary contact-submit"
               disabled={status === 'sending'}
             >
-              {status === 'sending' ? 'Sending...' : 'Send Message'}
+              {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>
             {status === 'sent' && (
-              <p className={styles.success}>Message sent! I'll be in touch.</p>
+              <p className="text-green-400 text-sm">Message sent! I'll be in touch.</p>
             )}
             {status === 'error' && (
-              <p className={styles.errorMsg}>Something went wrong. Try emailing me directly.</p>
+              <p className="text-[var(--color-cta)] text-sm">Something went wrong. Try emailing me directly.</p>
             )}
           </form>
         </div>

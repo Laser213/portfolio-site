@@ -34,24 +34,81 @@ export function staggerCards(el: HTMLElement) {
 }
 
 export function heroReveal(el: HTMLElement) {
-  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
+  const tl = gsap.timeline()
+  const name = el.querySelector<HTMLElement>('[data-hero-line]')
+  const heroContent = el.querySelectorAll(
+    '[data-hero-sub], [data-hero-cta], .hero-orbit-wrap',
+  )
+  const nav = document.querySelector('nav')
+  const nebulae = document.querySelectorAll('.nebula')
+  const orbitDrawings = document.querySelectorAll('.orbit-drawing')
+  const grain = document.querySelector('.space-grain')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  tl.from(el.querySelectorAll('[data-hero-line]'), {
-    y: 120,
-    opacity: 0,
-    duration: 1.2,
-    stagger: 0.12,
+  if (!name || reducedMotion) return tl
+
+  window.scrollTo({ top: 0, behavior: 'auto' })
+
+  const rect = name.getBoundingClientRect()
+  const availableWidth = Math.min(window.innerWidth * 0.82, 760)
+  const introScale = Math.max(0.9, Math.min(1.35, availableWidth / rect.width))
+  const introX = window.innerWidth / 2 - (rect.left + rect.width / 2)
+  const introY = window.innerHeight / 2 - (rect.top + rect.height / 2)
+
+  gsap.set(name, {
+    x: introX,
+    y: introY,
+    scale: introScale,
+    transformOrigin: '50% 50%',
+    zIndex: 50,
   })
-    .from(
-      el.querySelectorAll('[data-hero-sub]'),
-      { y: 40, opacity: 0, duration: 0.8 },
-      '-=0.5',
-    )
-    .from(
-      el.querySelectorAll('[data-hero-cta]'),
-      { y: 30, opacity: 0, duration: 0.6 },
-      '-=0.3',
-    )
+  gsap.set(heroContent, { autoAlpha: 0, y: 24 })
+  if (nav) gsap.set(nav, { autoAlpha: 0, y: -16 })
+  gsap.set(nebulae, { opacity: 0 })
+  gsap.set(orbitDrawings, { opacity: 0 })
+  if (grain) gsap.set(grain, { opacity: 0 })
+
+  tl.to(name, {
+    x: 0,
+    y: 0,
+    scale: 1,
+    duration: 1.25,
+    ease: 'power4.inOut',
+  }, 3.32)
+    .to(nebulae, {
+      opacity: 0.5,
+      duration: 1.8,
+      ease: 'power2.out',
+    }, 3.18)
+    .to(orbitDrawings, {
+      opacity: 1,
+      duration: 1.5,
+      ease: 'power2.out',
+    }, 3.32)
+    .to(grain, {
+      opacity: 0.035,
+      duration: 1.5,
+      ease: 'power2.out',
+    }, 3.32)
+    .to(heroContent, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.9,
+      stagger: 0.08,
+      ease: 'power3.out',
+    }, 3.72)
+    .to(nav, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+    }, 3.82)
+    .set(name, { clearProps: 'transform,zIndex' })
+    .set(nebulae, { clearProps: 'opacity' })
+    .set(orbitDrawings, { clearProps: 'opacity' })
+    .set(grain, { clearProps: 'opacity' })
+    .set(heroContent, { clearProps: 'opacity,visibility,transform' })
+    .set(nav, { clearProps: 'opacity,visibility,transform' })
 
   return tl
 }

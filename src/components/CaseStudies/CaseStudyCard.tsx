@@ -1,48 +1,68 @@
 import type { CaseStudy } from '../../data/caseStudies'
-import styles from './CaseStudyCard.module.css'
 
 interface Props {
   study: CaseStudy
 }
 
 export default function CaseStudyCard({ study }: Props) {
+  const cardNumber = String(
+    ['fund-launch-portal', 'fund-launch-ai', 'alt-street', 'embeditor', 'fundlaunch-website', 'fundlaunch-training']
+      .indexOf(study.id) + 1,
+  ).padStart(2, '0')
+
+  const Tag = study.link ? 'a' : 'article'
+  const linkProps = study.link
+    ? { href: study.link, target: '_blank', rel: 'noopener noreferrer' }
+    : {}
+
   return (
-    <article
+    <Tag
       data-card
-      className={`${styles.card} ${study.featured ? styles.featured : ''}`}
+      className={`case-card ${study.featured ? 'case-card-featured' : ''}`}
+      {...linkProps}
     >
-      <div className={styles.metricBadge}>
-        <span className={styles.metricValue}>{study.metric.value}</span>
-        <span className={styles.metricLabel}>{study.metric.label}</span>
+      <div className="card-aurora" aria-hidden="true" />
+      <div className="card-topline">
+        <span>Case {cardNumber}</span>
+        <span>{study.link ? 'View project ↗' : 'Case study'}</span>
       </div>
 
-      <div className={styles.content}>
-        <h3 className={styles.title}>{study.title}</h3>
-        <p className={styles.subtitle}>{study.subtitle}</p>
+      <div className="card-content">
+        <div className="card-project">
+          <h3>
+            {study.title}
+          </h3>
+          <p className="card-subtitle">
+            {study.subtitle}
+          </p>
+        </div>
 
-        <ul className={styles.bullets}>
+        <ul className="card-bullets">
           {study.bullets.map((bullet, i) => (
-            <li key={i} className={styles.bullet}>{bullet}</li>
+            <li key={i}>
+              {bullet}
+            </li>
           ))}
         </ul>
 
-        <div className={styles.tags}>
-          {study.tech.map((t) => (
-            <span key={t} className={styles.tag}>{t}</span>
-          ))}
+        <div className="card-footer">
+          <div className="card-metric">
+            <span className="card-metric-label">
+              {study.metric.label}
+            </span>
+            <span className="card-metric-value">
+              {study.metric.value}
+            </span>
+          </div>
+          <div className="card-tags">
+            {study.tech.map((t) => (
+              <span key={t}>
+                {t}
+              </span>
+            ))}
+          </div>
         </div>
-
-        {study.link && (
-          <a
-            href={study.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.link}
-          >
-            View Project &rarr;
-          </a>
-        )}
       </div>
-    </article>
+    </Tag>
   )
 }

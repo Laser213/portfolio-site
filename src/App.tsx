@@ -7,6 +7,8 @@ import CaseStudies from './components/CaseStudies/CaseStudies'
 import About from './components/About/About'
 import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
+import SpaceBackdrop from './components/Ambience/SpaceBackdrop'
+import CursorGlow from './components/CursorGlow/CursorGlow'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -17,8 +19,10 @@ export default function App() {
 
   return (
     <>
+      <SpaceBackdrop />
+      <CursorGlow />
       <Nav />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <CaseStudies />
         <About />

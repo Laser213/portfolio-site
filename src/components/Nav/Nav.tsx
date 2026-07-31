@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import styles from './Nav.module.css'
 
 const links = [
   { label: 'Work', href: '#work' },
@@ -25,20 +24,26 @@ export default function Nav() {
   }
 
   return (
-    <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
-      <div className={styles.inner}>
-        <a href="#" className={styles.logo} onClick={(e) => {
-          e.preventDefault()
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }}>
-          AP
+    <nav className="fixed top-0 left-0 right-0 z-100 px-4 pt-4 md:px-8">
+      <div className={`nav-shell mx-auto max-w-6xl flex items-center justify-between transition-all duration-500 ${
+        scrolled ? 'nav-shell-scrolled' : ''
+      }`}>
+        <a
+          href="#"
+          className="nav-monogram"
+          onClick={(e) => {
+            e.preventDefault()
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+        >
+          <span>AP</span>
         </a>
-        <div className={styles.links}>
+        <div className="flex gap-5 md:gap-10 mr-2">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={styles.link}
+              className="nav-link"
               onClick={(e) => handleClick(e, link.href)}
             >
               {link.label}
